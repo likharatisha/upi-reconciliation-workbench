@@ -1,0 +1,18 @@
+{
+  "valid_orders": 14,
+  "valid_payment_rows": 15,
+  "matched_orders": 5,
+  "orders_needing_review": 9,
+  "orphan_payment_rows": 1,
+  "rejected_input_rows": 6,
+  "match_rate_pct": 35.71,
+  "order_status_counts": {
+    "AMOUNT_MISMATCH": 2,
+    "DATA_QUALITY_REVIEW": 2,
+    "FAILED_ONLY": 1,
+    "MATCHED": 5,
+    "MISSING_PAYMENT": 1,
+    "MULTIPLE_SUCCESSFUL_PAYMENTS": 1,
+    "PENDING": 2
+  }
+}

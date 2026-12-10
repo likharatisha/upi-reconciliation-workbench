@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UPI Reconciliation | Review Dashboard</title>
+<style>
+body{margin:0;background:#f1f5f9;color:#172c3e;font:16px system-ui,sans-serif}
+main{max-width:1080px;margin:auto;padding:36px 18px}h1{font-size:clamp(1.8rem,6vw,3rem);margin:10px 0}
+.hero{background:#12364a;border-radius:22px;color:#fff;padding:clamp(20px,5vw,38px)}
+.tag{color:#8ee8d1;letter-spacing:.1em;font-size:.83rem;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:19px 0}
+.card,section{background:white;border:1px solid #d9e4ea;border-radius:14px;padding:16px}
+.card strong{display:block;color:#096554;font-size:1.9rem}section{margin:16px 0}h2{margin-top:0}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;text-align:left}
+td,th{padding:10px 8px;border-bottom:1px solid #e2e8f0}th{background:#e9f5f2}
+form{display:flex;gap:9px;align-items:end;flex-wrap:wrap;margin-bottom:12px}
+label{display:flex;flex-direction:column;gap:4px;font-size:.85rem;font-weight:600}
+input,select,button{padding:8px;border:1px solid #a9b9c6;border-radius:7px;background:white;color:inherit;font:inherit}
+button{cursor:pointer}.primary{background:#096554;color:white;border-color:#096554}
+.meter{display:inline-block;width:70px;height:.55rem;border-radius:9px;margin-right:8px;background:linear-gradient(to right,#11876c 0 var(--pct),#e1ede9 var(--pct) 100%)}
+tr[hidden]{display:none} .nav{display:flex;align-items:center;gap:10px;margin-top:12px}
+small{display:block;color:#435467;margin-top:14px}
+</style></head><body><main>
+<header class="hero"><div class="tag">PORTFOLIO DEMO</div><h1>UPI Reconciliation</h1>
+<p>Compare order totals against gateway payment records and see what needs a closer look.</p></header>
+<div class="grid"><div class='card'><strong>14</strong>Valid orders</div><div class='card'><strong>5</strong>Matched</div><div class='card'><strong>9</strong>Needs review</div><div class='card'><strong>1</strong>Orphan payments</div><div class='card'><strong>6</strong>Quarantined rows</div></div>
+<section><h2>Order status</h2><table><thead><tr><th>Status</th><th>Orders</th></tr></thead>
+<tbody><tr><td><span class='meter' style='--pct:14.3%'></span>Amount Mismatch</td><td>2</td></tr><tr><td><span class='meter' style='--pct:14.3%'></span>Data Quality Review</td><td>2</td></tr><tr><td><span class='meter' style='--pct:7.1%'></span>Failed Only</td><td>1</td></tr><tr><td><span class='meter' style='--pct:35.7%'></span>Matched</td><td>5</td></tr><tr><td><span class='meter' style='--pct:7.1%'></span>Missing Payment</td><td>1</td></tr><tr><td><span class='meter' style='--pct:7.1%'></span>Multiple Successful Payments</td><td>1</td></tr><tr><td><span class='meter' style='--pct:14.3%'></span>Pending</td><td>2</td></tr></tbody></table></section>
+<section><h2>Exception queue</h2>
+<form id="filters">
+<label>Order search<input id="query" type="search" placeholder="e.g. ORD-003"></label>
+<label>Status<select id="status"><option value="review">Needs review</option><option value="all">All orders</option>
+<option value="AMOUNT_MISMATCH">Amount Mismatch</option><option value="DATA_QUALITY_REVIEW">Data Quality Review</option><option value="FAILED_ONLY">Failed Only</option><option value="MATCHED">Matched</option><option value="MISSING_PAYMENT">Missing Payment</option><option value="MULTIPLE_SUCCESSFUL_PAYMENTS">Multiple Successful Payments</option><option value="PENDING">Pending</option></select></label>
+<label>Sort by<select id="sort"><option value="id">Order ID</option><option value="delta">Largest absolute difference</option></select></label>
+<button id="export" class="primary" type="button">Export filtered CSV</button>
+</form><div class="scroll"><table><thead><tr>
+<th>Order</th><th>Reason</th><th>Expected (₹)</th><th>Valid successful payments (₹)</th><th>Difference (₹)</th>
+</tr></thead><tbody id="results"><tr data-status='MATCHED' data-delta='0'><td>ORD-001</td><td>Matched</td><td>499.00</td><td>499.00</td><td>0.00</td></tr><tr data-status='MATCHED' data-delta='0'><td>ORD-002</td><td>Matched</td><td>899.50</td><td>899.50</td><td>0.00</td></tr><tr data-status='AMOUNT_MISMATCH' data-delta='-10000'><td>ORD-003</td><td>Amount Mismatch</td><td>1,200.00</td><td>1,100.00</td><td>-100.00</td></tr><tr data-status='MISSING_PAYMENT' data-delta='-75000'><td>ORD-004</td><td>Missing Payment</td><td>750.00</td><td>0.00</td><td>-750.00</td></tr><tr data-status='MULTIPLE_SUCCESSFUL_PAYMENTS' data-delta='58000'><td>ORD-005</td><td>Multiple Successful Payments</td><td>580.00</td><td>1,160.00</td><td>580.00</td></tr><tr data-status='PENDING' data-delta='-25999'><td>ORD-006</td><td>Pending</td><td>259.99</td><td>0.00</td><td>-259.99</td></tr><tr data-status='FAILED_ONLY' data-delta='-150000'><td>ORD-007</td><td>Failed Only</td><td>1,500.00</td><td>0.00</td><td>-1,500.00</td></tr><tr data-status='MATCHED' data-delta='0'><td>ORD-008</td><td>Matched</td><td>999.00</td><td>999.00</td><td>0.00</td></tr><tr data-status='MATCHED' data-delta='0'><td>ORD-009</td><td>Matched</td><td>129.00</td><td>129.00</td><td>0.00</td></tr><tr data-status='AMOUNT_MISMATCH' data-delta='100'><td>ORD-010</td><td>Amount Mismatch</td><td>349.00</td><td>350.00</td><td>1.00</td></tr><tr data-status='DATA_QUALITY_REVIEW' data-delta='-67000'><td>ORD-011</td><td>Data Quality Review</td><td>670.00</td><td>0.00</td><td>-670.00</td></tr><tr data-status='MATCHED' data-delta='0'><td>ORD-012</td><td>Matched</td><td>240.00</td><td>240.00</td><td>0.00</td></tr><tr data-status='DATA_QUALITY_REVIEW' data-delta='-19900'><td>ORD-013</td><td>Data Quality Review</td><td>199.00</td><td>0.00</td><td>-199.00</td></tr><tr data-status='PENDING' data-delta='-50000'><td>ORD-014</td><td>Pending</td><td>500.00</td><td>0.00</td><td>-500.00</td></tr><tr id="empty" hidden><td colspan="5">No matching orders.</td></tr></tbody></table></div>
+<div class="nav"><button id="prev" type="button">Previous</button><span id="row-count" role="status"></span><button id="next" type="button">Next</button></div>
+<small>Difference = valid successful payments minus expected amount. Negative amounts on pending, failed,
+missing, or data-quality rows are review signals, not confirmed losses. Orphan payments are reported separately.</small></section>
+</main><script>(() => {
+  const byId = id => document.getElementById(id);
+  const tbody = byId('results');
+  const rows = [...tbody.querySelectorAll('tr[data-status]')];
+  const empty = byId('empty');
+  const status = byId('status');
+  const query = byId('query');
+  const sort = byId('sort');
+  const pageSize = 25;
+  let page = 0;
+  let filtered = [];
+  function refresh() {
+    const key = query.value.trim().toUpperCase();
+    filtered = rows.filter(row => {
+      const type = row.dataset.status;
+      return row.cells[0].textContent.includes(key) &&
+        (status.value === 'all' || status.value === type ||
+         (status.value === 'review' && type !== 'MATCHED'));
+    });
+    filtered.sort((a, b) => {
+      const diff = sort.value === 'delta'
+        ? Math.abs(Number(b.dataset.delta)) - Math.abs(Number(a.dataset.delta)) : 0;
+      return diff || a.cells[0].textContent.localeCompare(b.cells[0].textContent);
+    });
+    page = Math.min(page, Math.max(0, Math.ceil(filtered.length / pageSize) - 1));
+    const start = page * pageSize;
+    const visible = filtered.slice(start, start + pageSize);
+    for (const row of rows) row.hidden = true;
+    for (const row of visible) {
+      row.hidden = false;
+      tbody.insertBefore(row, empty);
+    }
+    empty.hidden = filtered.length !== 0;
+    byId('row-count').textContent = filtered.length
+      ? (start + 1) + '–' + (start + visible.length) + ' of ' + filtered.length
+      : '0 orders';
+    byId('prev').disabled = page === 0;
+    byId('next').disabled = start + pageSize >= filtered.length;
+    byId('export').disabled = filtered.length === 0;
+  }
+  byId('filters').addEventListener('submit', e => e.preventDefault());
+  for (const field of [status, query, sort]) field.addEventListener('input', () => { page = 0; refresh(); });
+  byId('prev').addEventListener('click', () => { page--; refresh(); });
+  byId('next').addEventListener('click', () => { page++; refresh(); });
+  byId('export').addEventListener('click', () => {
+    const header = ['Order', 'Status', 'Expected (INR)', 'Valid successful payments (INR)', 'Difference (INR)'];
+    const data = filtered.map(row => [...row.cells].map((cell, i) => i < 2
+      ? cell.textContent : cell.textContent.replace(/,/g, '')));
+    const csv = [header, ...data].map(record =>
+      record.map(v => '"' + v.replace(/"/g, '""') + '"').join(',')).join('\r\n');
+    const url = URL.createObjectURL(new Blob(['\uFEFF', csv], {type: 'text/csv;charset=utf-8'}));
+    const a = document.createElement('a');
+    a.href = url; a.download = 'filtered_orders.csv';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+  refresh();
+})();
+</script></body></html>

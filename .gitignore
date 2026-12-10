@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+*.sqlite
+demo5000/
+generated_data/
+output5000/
+my_demo/
+my_report/
